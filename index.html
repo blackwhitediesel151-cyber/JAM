@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waktu Sholat Real-Time</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell" aria-label="Dashboard waktu sholat">
+    <section class="dashboard" aria-live="polite">
+      <article class="glass-panel date-panel fade-item">
+        <div class="line-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+            <path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"></path>
+          </svg>
+        </div>
+        <p id="dateText" class="date-text">Memuat tanggal...</p>
+        <span id="shortDateText" class="date-subtitle">Memuat...</span>
+      </article>
+
+      <article class="glass-panel clock-panel fade-item">
+        <div class="line-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v5l3.5 3"></path>
+          </svg>
+        </div>
+        <time id="clockText" class="clock-text" datetime="">
+          <span id="clockHours">00</span>
+          <span class="clock-separator">:</span>
+          <span id="clockMinutes">00</span>
+          <span class="clock-separator">:</span>
+          <span id="clockSeconds">00</span>
+        </time>
+        <div class="clock-labels" aria-hidden="true">
+          <span>Jam</span>
+          <span>Menit</span>
+          <span>Detik</span>
+        </div>
+      </article>
+
+      <article class="glass-panel prayer-panel fade-item">
+        <div class="line-icon mosque-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 21V10M20 21V10M2.5 21h19M6 10h12M7 10a5 5 0 0 1 10 0M9 21v-5a3 3 0 0 1 6 0v5M5 8V5M19 8V5M4 5h2M18 5h2M12 6V3"></path>
+          </svg>
+        </div>
+        <div class="panel-divider"></div>
+        <div class="prayer-copy">
+          <p class="section-label">Waktu Sholat</p>
+          <p id="currentPrayer" class="prayer-name">Memuat...</p>
+        </div>
+      </article>
+
+      <article class="glass-panel next-panel fade-item">
+        <div class="next-main">
+          <div class="next-info">
+            <div class="line-icon hourglass-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M6 3h12M6 21h12M8 3c0 5 8 5 8 10s-8 5-8 8M16 3c0 5-8 5-8 10s8 5 8 8"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="section-label">Sholat Berikutnya</p>
+              <p id="nextPrayer" class="next-prayer">Memuat...</p>
+            </div>
+          </div>
+
+          <div class="countdown" aria-label="Hitung mundur menuju sholat berikutnya">
+            <div class="time-unit">
+              <strong id="countHours">00</strong>
+              <span>Jam</span>
+            </div>
+            <span class="count-separator" aria-hidden="true">:</span>
+            <div class="time-unit">
+              <strong id="countMinutes">00</strong>
+              <span>Menit</span>
+            </div>
+            <span class="count-separator" aria-hidden="true">:</span>
+            <div class="time-unit">
+              <strong id="countSeconds">00</strong>
+              <span>Detik</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-row">
+          <div class="progress-wrap" aria-label="Progress menuju waktu sholat berikutnya">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+          <strong id="progressPercent" class="progress-percent">0%</strong>
+        </div>
+
+        <div class="panel-line">
+          <span></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 21V10M20 21V10M2.5 21h19M6 10h12M7 10a5 5 0 0 1 10 0M9 21v-5a3 3 0 0 1 6 0v5"></path>
+          </svg>
+          <span></span>
+        </div>
+
+        <div class="meta-row">
+          <p>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21s7-4.35 7-11a7 7 0 1 0-14 0c0 6.65 7 11 7 11Z"></path>
+              <circle cx="12" cy="10" r="2"></circle>
+            </svg>
+            Lokasi: <strong id="locationLabel">Mendeteksi...</strong>
+          </p>
+          <p>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 17.5A4.5 4.5 0 0 0 15.5 13H15a6 6 0 1 0-11.5 2.5A3.5 3.5 0 0 0 7 21h12a3 3 0 0 0 1-5.83"></path>
+            </svg>
+            Jadwal dari Aladhan API
+          </p>
+          <p>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 1-15 6.7M3 12a9 9 0 0 1 15-6.7M18 3v4h-4M6 21v-4h4"></path>
+            </svg>
+            Terakhir diperbarui: <strong id="lastUpdated">--:--:--</strong>
+          </p>
+        </div>
+
+        <p id="statusText" class="status-text">Mendeteksi lokasi...</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
